@@ -1,7 +1,12 @@
 #!/bin/bash
+set -e
 source common.sh
 set_keys
-export VERSION=$(grep -m1 -o '[0-9]\+\(\.[0-9]\+\)\{3\}' vanadium/args.gn)
+# Vanadium tag is <chromium-version>.<increment> (e.g. 159.0.8154.58.0)
+VANADIUM_TAG=$(git -C vanadium describe --tags --abbrev=0)
+export VERSION=$(echo "$VANADIUM_TAG" | sed 's/\.[0-9]*$//')
+echo "Vanadium tag: $VANADIUM_TAG / Chromium VERSION: $VERSION"
+[ -n "$VERSION" ] || { echo "ERROR: VERSION is empty"; exit 1; }
 export CHROMIUM_SOURCE=https://chromium.googlesource.com/chromium/src.git # https://github.com/chromium/chromium.git
 export DEBIAN_FRONTEND=noninteractive
 sudo apt-get update
