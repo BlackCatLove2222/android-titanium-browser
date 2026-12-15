@@ -13,8 +13,8 @@ set_keys() {
     else
       echo "No signing secrets; generating CI debug keystore"
       printf 'keyAlias=debug\nkeyPassword=android\nstorePassword=android\n' > $SCRIPT_DIR/keys/local.properties
-      keytool -genkeypair -keystore $SCRIPT_DIR/keys/test.jks -storepass android -keypass android -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=nekoOS Browser CI Debug" || \
-      "$JAVA_HOME/bin/keytool" -genkeypair -keystore $SCRIPT_DIR/keys/test.jks -storepass android -keypass android -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=nekoOS Browser CI Debug"
+      keytool -genkeypair -keystore $SCRIPT_DIR/keys/test.jks -storepass android -keypass android -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=nekoOS Browser, O=nekoOS, C=JP" || \
+      "$JAVA_HOME/bin/keytool" -genkeypair -keystore $SCRIPT_DIR/keys/test.jks -storepass android -keypass android -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=nekoOS Browser, O=nekoOS, C=JP"
     fi
     unset LOCAL_TEST_JKS
     unset STORE_TEST_JKS
